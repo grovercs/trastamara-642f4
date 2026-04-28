@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia 2º ESO - Trastámara</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Iconos Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div id="app-container">
+        <!-- Header -->
+        <header id="main-header">
+            <div class="logo-area">
+                <div class="icon-container">
+                    <i class="ph ph-student"></i>
+                </div>
+                <div class="title-container">
+                    <h1 id="app-title">Historia 2º ESO</h1>
+                    <p id="app-subtitle" class="subtitle">Guía Completa y Repaso</p>
+                </div>
+            </div>
+            
+            <div class="header-controls">
+                <div class="lang-switch">
+                    <button id="btn-lang-es" class="lang-btn active">ES</button>
+                    <button id="btn-lang-ca" class="lang-btn">CA</button>
+                </div>
+                <button id="btn-home" class="btn-home hidden">
+                    <i class="ph ph-house"></i> <span id="txt-home">INICIO</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- View: Home -->
+        <main id="view-home" class="view active">
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <h2 id="hero-title">Repaso Maestro Pro</h2>
+                    <p id="hero-desc">Explora las tarjetas interactivas o ponte a prueba con el cuestionario usando pistas de audio inteligentes.</p>
+                    <div class="badges">
+                        <span class="badge" id="badge-1"><i class="ph ph-cards"></i> Tarjetas Interactivas</span>
+                        <span class="badge" id="badge-2"><i class="ph ph-speaker-high"></i> Pistas de Audio</span>
+                        <span class="badge" id="badge-3"><i class="ph ph-trophy"></i> Sistema de Puntos</span>
+                    </div>
+                </div>
+                <i class="ph ph-crown hero-bg-icon"></i>
+            </div>
+
+            <div class="mode-selector">
+                <button id="btn-mode-flashcards" class="mode-card primary">
+                    <div class="mode-icon"><i class="ph ph-cards-three"></i></div>
+                    <h3 id="title-flashcards">Tarjetas de Estudio</h3>
+                    <p id="desc-flashcards">Memoriza los datos clave girando las tarjetas.</p>
+                </button>
+
+                <button id="btn-mode-quiz" class="mode-card secondary">
+                    <div class="mode-icon"><i class="ph ph-game-controller"></i></div>
+                    <h3 id="title-quiz">Cuestionario</h3>
+                    <p id="desc-quiz">Ponte a prueba, gana puntos y usa pistas de audio.</p>
+                </button>
+            </div>
+        </main>
+
+        <!-- View: Flashcards -->
+        <main id="view-flashcards" class="view hidden">
+            <div class="view-header">
+                <div class="progress-info">
+                    <div class="card-counter"><span id="current-card-num">1</span></div>
+                    <span class="progress-text" id="lbl-of">de <span id="total-cards-num">25</span></span>
+                </div>
+                <span class="category-tag" id="card-category">Categoría</span>
+            </div>
+
+            <div class="flashcard-container perspective" id="flashcard">
+                <div class="flashcard-inner">
+                    <div class="flashcard-front">
+                        <div class="flashcard-bg" id="fc-img-front"></div>
+                        <div class="flashcard-content">
+                            <span class="card-label" id="lbl-question">Pregunta</span>
+                            <h2 id="card-q-text">¿Pregunta?</h2>
+                            <p class="hint-tap" id="lbl-tap"><i class="ph ph-hand-tap"></i> Toca para girar</p>
+                        </div>
+                    </div>
+                    <div class="flashcard-back">
+                        <div class="flashcard-bg" id="fc-img-back"></div>
+                        <div class="flashcard-content">
+                            <span class="card-label" id="lbl-answer">Respuesta</span>
+                            <h2 id="card-a-text">Respuesta</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation-controls">
+                <button id="btn-prev-card" class="nav-btn"><i class="ph ph-caret-left"></i></button>
+                <button id="btn-next-card" class="nav-btn primary"><i class="ph ph-caret-right"></i></button>
+            </div>
+        </main>
+
+        <!-- View: Quiz -->
+        <main id="view-quiz" class="view hidden">
+            <div class="quiz-stats">
+                <div class="stat-box">
+                    <span class="stat-label" id="lbl-prog">Progreso</span>
+                    <span class="stat-value"><span id="quiz-curr">1</span> / <span id="quiz-tot">35</span></span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="quiz-progress"></div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label" id="lbl-pts">Puntos</span>
+                    <span class="stat-value score" id="quiz-score">0</span>
+                </div>
+            </div>
+
+            <div class="quiz-card">
+                <button id="btn-play-hint" class="hint-btn">
+                    <i class="ph ph-speaker-high"></i> <span id="txt-hint">Oír Pista</span>
+                </button>
+                
+                <h2 id="quiz-question-text" class="quiz-question">¿Pregunta?</h2>
+                
+                <div id="quiz-options" class="options-grid">
+                    <!-- Opciones generadas por JS -->
+                </div>
+
+                <div id="quiz-feedback" class="feedback-box hidden">
+                    <p id="quiz-explanation" class="explanation-text">Explicación...</p>
+                    <button id="btn-next-question" class="btn-continue">
+                        <span id="txt-continue">CONTINUAR</span> <i class="ph ph-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- View: Results -->
+        <main id="view-results" class="view hidden">
+            <div class="results-card">
+                <div class="trophy-icon">
+                    <i class="ph ph-trophy"></i>
+                </div>
+                <h2 id="res-title" class="results-title">¡Repaso Finalizado!</h2>
+                
+                <div class="results-grid">
+                    <div class="res-box">
+                        <p class="res-value" id="res-score">0</p>
+                        <p class="res-label" id="res-lbl-pts">PUNTOS</p>
+                    </div>
+                    <div class="res-box primary">
+                        <p class="res-value" id="res-perc">0%</p>
+                        <p class="res-label" id="res-lbl-dom">DOMINIO</p>
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <button id="btn-restart" class="btn-action primary">
+                        <i class="ph ph-arrow-counter-clockwise"></i> <span id="txt-restart">VOLVER A EMPEZAR</span>
+                    </button>
+                    <button id="btn-print" class="btn-action secondary">
+                        <i class="ph ph-printer"></i> <span id="txt-print">IMPRIMIR</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
